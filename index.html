@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music recommender</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><main>
+<h1>What should they play next?</h1>
+<p id="status" role="status">Loading data…</p>
+<div class="controls">
+<label>Method<select id="method">
+<option value="svd">Matrix factorization (SVD)</option><option value="user">Similar listeners</option><option value="item">Similar songs played</option>
+<option value="cluster">Co-clustering</option><option value="popular">Most popular</option><option value="content">Similar title, album or artist</option></select></label>
+<label id="userBox">Listener ID<input id="user" list="users" inputmode="numeric"><datalist id="users"></datalist></label>
+<label id="songBox" hidden>Song title<input id="song" list="songs"><datalist id="songs"></datalist></label>
+<button id="go" disabled>Get recommendations</button></div>
+<p id="note"></p><ol id="results"></ol>
+<h2>Songs by decade</h2><div id="decades"></div>
+</main><script src="recommender.js"></script><script src="app.js"></script></body></html>
