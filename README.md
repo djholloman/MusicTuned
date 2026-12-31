@@ -1,7 +1,6 @@
-# Music recommender (GitHub Pages)
-1. Put `count_data.csv` and `song_data.csv` in this folder and run `python build_data.py`. It writes `data.json`.
-   Skip this to use the built-in demo data.
-2. Upload these files (and `data.json`) to the root of a repo. Don't upload the CSVs.
+# Music Tuned (GitHub Pages)
+1. `data.json` is the default dataset, already built from your CSVs. To rebuild it, add `count_data.csv` and `song_data.csv` here and run `python build_data.py`.
+2. Upload these files to the root of a repo. Don't upload the CSVs.
 3. Settings > Pages > Deploy from a branch > `main`, `/ (root)`.
 
 Test locally with `python -m http.server`, then open http://localhost:8000.
