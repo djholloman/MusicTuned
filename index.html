@@ -1,16 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Music recommender</title>
+<title>Music Tuned</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body><main>
-<h1>What should they play next?</h1>
+<h1>Music Tuned</h1>
+<p>3,155 listeners, 563 songs: which method picks the next song best? <a href="analysis.html">Read the full analysis</a></p>
 <p id="status" role="status">Loading data…</p>
 <div class="controls">
 <label>Method<select id="method">
-<option value="svd">Matrix factorization (SVD)</option><option value="user">Similar listeners</option><option value="item">Similar songs played</option>
+<option value="all">Compare all methods</option><option value="svd">Matrix factorization (SVD)</option><option value="user">Similar listeners</option><option value="item">Similar songs played</option>
 <option value="cluster">Co-clustering</option><option value="popular">Most popular</option><option value="content">Similar title, album or artist</option></select></label>
 <label id="userBox">Listener ID<input id="user" list="users" inputmode="numeric"><datalist id="users"></datalist></label>
 <label id="songBox" hidden>Song title<input id="song" list="songs"><datalist id="songs"></datalist></label>
 <button id="go" disabled>Get recommendations</button></div>
-<p id="note"></p><ol id="results"></ol>
+<p id="history"></p><p id="note"></p><div id="compare" class="wide"></div><ol id="results"></ol>
+<h2>How the models scored</h2><div class="wide"><table><tr><th>Model</th><th>RMSE (lower is better)</th><th>Precision@30</th><th>Recall@30</th><th>F1</th></tr>
+<tr><td>Matrix factorization (tuned)</td><td>1.022</td><td>0.405</td><td>0.550</td><td>0.466</td></tr><tr><td>Similar songs played</td><td>1.090</td><td>0.402</td><td>0.556</td><td>0.467</td></tr>
+<tr><td>Co-clustering</td><td>1.091</td><td colspan="3">not saved in the notebook</td></tr><tr><td>Similar listeners</td><td>1.185</td><td>0.395</td><td>0.621</td><td>0.483</td></tr></table></div>
+<p>Saved results from the Python notebook, which did not apply the 120-listener song filter. The live demo runs JavaScript versions on filtered data, so these scores do not measure it.</p>
 <h2>Songs by decade</h2><div id="decades"></div>
 </main><script src="recommender.js"></script><script src="app.js"></script></body></html>
